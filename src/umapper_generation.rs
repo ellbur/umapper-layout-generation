@@ -198,123 +198,6 @@ fn build_umapper_layout(layout: &LayoutByHitKey) -> UMapperLayout {
   }
 }
 
-struct CLayout {
-  mapping_groups: Vec<CMappingGroup>,
-  definition_groups: Vec<CKeyDefinitionGroup>
-}
-
-struct CMappingGroup {
-  key: KeyCode,
-  mappings: Vec<CMapping>
-}
-
-struct CMapping {
-  from_modifiers : Vec<ModIndex>,
-  from_absorbing_modifiers : Vec<ModIndex>,
-  to_modifiers : Vec<OutputMod>,
-  to_action : KeyCode
-}
-
-struct CKeyDefinitionGroup {
-  key: Option<KeyCode>,
-  definition: CKeyDefinition
-}
-
-enum CKeyDefinition {
-  ActionKey {
-    num_mappings: u8,
-    mapping_start_index: u8
-  },
-  ModifierKey {
-    modifiers: Vec<ModIndex>,
-    output_modifiers: Vec<OutputMod>
-  }
-}
-
-fn make_c_layout(keys: &[Option<KeyCode>], umapper_layout: &UMapperLayout) -> CLayout {
-  let mut mapping_groups: Vec<CMappingGroup> = Vec::new();
-  let mut definition_groups: Vec<CKeyDefinitionGroup> = Vec::new();
-  
-  let mut mapping_index: u8 = 0;
-  
-  for k in keys {
-    match k {
-      None => {
-        definition_groups.push(
-          CKeyDefinitionGroup {
-            key: *k,
-            definition: CKeyDefinition::ModifierKey {
-              modifiers: vec![],
-              output_modifiers: vec![]
-            }
-          }
-        );
-      },
-      Some(k) => {
-        match umapper_layout.key_definitions.get(k) {
-          None => {
-            definition_groups.push(
-              CKeyDefinitionGroup {
-                key: Some(*k),
-                definition: CKeyDefinition::ModifierKey {
-                  modifiers: vec![],
-                  output_modifiers: vec![]
-                }
-              }
-            );
-          },
-          Some(kd) => {
-            match kd {
-              UMapperKeyDefinition::ActionKey { mappings: u_mappings } => {
-                let mut mappings: Vec<CMapping> = Vec::new();
-                let start_index = mapping_index;
-                for u_mapping in u_mappings {
-                  mappings.push(CMapping {
-                    from_modifiers: u_mapping.input_modifiers.clone(),
-                    from_absorbing_modifiers: u_mapping.absorbing_modifiers.clone(),
-                    to_modifiers: u_mapping.output_modifiers.clone(),
-                    to_action: u_mapping.action_key,
-                  });
-                }
-                mapping_index += u_mappings.len() as u8;
-                definition_groups.push(
-                  CKeyDefinitionGroup {
-                    key: Some(*k),
-                    definition: CKeyDefinition::ActionKey {
-                      num_mappings: u_mappings.len() as u8,
-                      mapping_start_index: start_index as u8
-                    }
-                  }
-                );
-                mapping_groups.push(CMappingGroup {
-                  key: *k,
-                  mappings
-                });
-              },
-              UMapperKeyDefinition::ModifierKey { internal_modifiers, output_modifiers } => {
-                definition_groups.push(
-                  CKeyDefinitionGroup {
-                    key: Some(*k),
-                    definition: CKeyDefinition::ModifierKey {
-                      modifiers: internal_modifiers.clone(),
-                      output_modifiers: output_modifiers.clone()
-                    }
-                  }
-                );
-              }
-            }
-          }
-        }
-      }
-    };
-  }
-  
-  CLayout {
-    mapping_groups,
-    definition_groups
-  }
-}
-
 fn write_input_mod_mask(mods: &Vec<ModIndex>, sink: &mut dyn Write) -> std::io::Result<()> {
   if mods.is_empty() {
     sink.write("0".as_bytes())?;
@@ -364,35 +247,70 @@ fn write_output_mod_mask(mods: &Vec<OutputMod>, sink: &mut dyn Write) -> std::io
   Ok(())
 }
 
-fn format_c_layout(keys: &[Option<KeyCode>], key_names: &dyn Fn(&KeyCode) -> String, layout: &CLayout, sink: &mut dyn Write) -> std::io::Result<()> {
+fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMapperLayout, sink: &mut dyn Write) -> std::io::Result<()> {
+  for kd in &layout.key_definitions {
+    match &kd.1 {
+      UMapperKeyDefinition::ActionKey { mappings } => {
+        sink.write("static const struct mapping our_mappings_".as_bytes())?;
+        sink.write(key_names(kd.0).as_bytes())?;
+        sink.write("[] = {\n".as_bytes())?;
+        for m in mappings {
+          sink.write("  { .from_modifiers = ".as_bytes())?;
+          write_input_mod_mask(&m.input_modifiers, sink)?;
+          sink.write(", .from_absorbing_modifiers = ".as_bytes())?;
+          write_input_mod_mask(&m.absorbing_modifiers, sink)?;
+          sink.write(", .to_modifiers = ".as_bytes())?;
+          write_output_mod_mask(&m.output_modifiers, sink)?;
+          sink.write(", .to_action = ".as_bytes())?;
+          sink.write(key_names(&m.action_key).as_bytes())?;
+          sink.write(" }\n".as_bytes())?;
+        }
+        sink.write("};\n".as_bytes())?;
+        sink.write("\n".as_bytes())?;
+      },
+      _ => ()
+    };
+  }
+  
   sink.write("\n".as_bytes())?;
-  sink.write("static const struct mapping our_mappings[] = {\n".as_bytes())?;
-  for mg in &layout.mapping_groups {
-    sink.write(format!("  // {}\n", key_names(&mg.key)).as_bytes())?;
-    for m in &mg.mappings {
-      sink.write("  { .from_modifiers = ".as_bytes())?;
-      write_input_mod_mask(&m.from_modifiers, sink)?;
-      sink.write(", .from_absorbing_modifiers = ".as_bytes())?;
-      write_input_mod_mask(&m.from_absorbing_modifiers, sink)?;
-      sink.write(", .to_modifiers = ".as_bytes())?;
-      write_output_mod_mask(&m.to_modifiers, sink)?;
-      sink.write(", .to_action = ".as_bytes())?;
-      sink.write(key_names(&m.to_action).as_bytes())?;
-      sink.write(" }\n".as_bytes())?;
-    }
-    sink.write("\n".as_bytes())?;
+  sink.write("static const struct key_definition our_key_definitions[] = {\n".as_bytes())?;
+  for kd in &layout.key_definitions {
+    match &kd.1 {
+      UMapperKeyDefinition::ModifierKey { internal_modifiers, output_modifiers } => {
+        sink.write("  [".as_bytes())?;
+        sink.write(key_names(kd.0).as_bytes())?;
+        sink.write("] = ".as_bytes())?;
+        sink.write("{ modifier_key_style, .modifier_key = { ".as_bytes())?;
+        write_input_mod_mask(internal_modifiers, sink)?;
+        sink.write(", ".as_bytes())?;
+        write_output_mod_mask(output_modifiers, sink)?;
+        sink.write(" } },\n".as_bytes())?;
+      },
+      _ => ()
+    };
+  }
+  sink.write("\n".as_bytes())?;
+  for kd in &layout.key_definitions {
+    match &kd.1 {
+      UMapperKeyDefinition::ActionKey { mappings } => {
+        sink.write("  [".as_bytes())?;
+        sink.write(key_names(kd.0).as_bytes())?;
+        sink.write("] = ".as_bytes())?;
+        sink.write("{ action_key_style, .action_key = { .num_mappings = ".as_bytes())?;
+        sink.write(mappings.len().to_string().as_bytes())?;
+        sink.write(", .mappings = our_mappings_".as_bytes())?;
+        sink.write(key_names(kd.0).as_bytes())?;
+        sink.write("} },\n".as_bytes())?;
+      },
+      _ => ()
+    };
   }
   sink.write("};\n".as_bytes())?;
-  sink.write("\n".as_bytes())?;
   
   Ok(())
 }
 
-fn format_umapper_layout(keys: &[Option<KeyCode>], key_names: &dyn Fn(&KeyCode) -> String, layout: &UMapperLayout, sink: &mut dyn Write) -> std::io::Result<()> {
-  format_c_layout(keys, key_names, &make_c_layout(keys, layout), sink)
-}
-
-pub fn format_layout(keys: &[Option<KeyCode>], key_names: &dyn Fn(&KeyCode) -> String, layout: &Layout, sink: &mut dyn Write) -> std::io::Result<()> {
-  format_umapper_layout(keys, key_names, &build_umapper_layout(&arrange_by_hit_key(layout)), sink)
+pub fn format_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &Layout, sink: &mut dyn Write) -> std::io::Result<()> {
+  format_umapper_layout(key_names, &build_umapper_layout(&arrange_by_hit_key(layout)), sink)
 }
 

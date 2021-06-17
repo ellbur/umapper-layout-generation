@@ -35,7 +35,7 @@ fn main() {
           println!("Failed to load layout: {}", e);
         },
         Ok(layout) => {
-          umapper_generation::format_layout(&tmk_names::keys()[..], &tmk_names::key_names, &layout, &mut std::io::stdout()).unwrap();
+          umapper_generation::format_layout(&tmk_names::key_names, &layout, &mut std::io::stdout()).unwrap();
         }
       }
     }
