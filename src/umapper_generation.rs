@@ -58,6 +58,7 @@ struct KeyWithShape {
 #[derive(Debug, Clone)]
 struct VariantByShape {
   modifiers: Vec<Shape>,
+  absorbing: Vec<Shape>,
   result: Vec<KeyCode>
 }
 
@@ -75,6 +76,7 @@ struct ModifierOuter {
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Clone)]
 struct ModifierOuterVariant {
   other_modifiers: Vec<KeyCode>,
+  self_absorbed: bool,
   result: Vec<KeyCode>
 }
 
@@ -97,6 +99,7 @@ fn build_modifier_outer_map(variants: &Vec<Variant>) -> BTreeMap<KeyCode, Modifi
       
       let modifier_outer_variant = ModifierOuterVariant {
         other_modifiers,
+        self_absorbed: variant.absorbing.contains(&modifier_key),
         result: variant.result.clone()
       };
       
@@ -177,7 +180,11 @@ fn arrange_by_shape(layout: &LayoutByHitKey) -> LayoutByShape {
       for m in &v.modifiers {
         match modifier_shapes.get(m) {
           None => (),
-          Some(s) => out_modifiers.push(*s)
+          Some(s) => {
+            if !out_modifiers.contains(s) {
+              out_modifiers.push(*s);
+            }
+          }
         }
       }
       
@@ -191,9 +198,23 @@ fn arrange_by_shape(layout: &LayoutByHitKey) -> LayoutByShape {
         }
       }
       
+      let mut out_absorbing: Vec<Shape> = Vec::new();
+      
+      for a in &v.absorbing {
+        match modifier_shapes.get(a) {
+          None => (),
+          Some(s) => {
+            if !out_absorbing.contains(s) {
+              out_absorbing.push(*s);
+            }
+          }
+        }
+      }
+      
       if !exists {
         out_variants.push(VariantByShape {
           modifiers: out_modifiers,
+          absorbing: out_absorbing,
           result: v.result.clone()
         });
       }
@@ -297,12 +318,12 @@ fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
           mod_index_counter += 1;
         }
       }
-      //for mod_key in& v.absorbing {
-      //  if !mod_index_table.contains_key(&mod_key) {
-      //    mod_index_table.insert(mod_key.clone(), ModIndex(mod_index_counter));
-      //    mod_index_counter += 1;
-      //  }
-      //}
+      for mod_key in& v.absorbing {
+        if !mod_index_table.contains_key(&mod_key) {
+          mod_index_table.insert(mod_key.clone(), ModIndex(mod_index_counter));
+          mod_index_counter += 1;
+        }
+      }
     }
   }
   
@@ -350,8 +371,7 @@ fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
       for variant in variants {
         if variant.result.len() > 0 {
           let input_modifiers = variant.modifiers.iter().map(|k| mod_index_table.get(k).unwrap().clone()).collect();
-          //let absorbing_modifiers = variant.absorbing.iter().map(|k| mod_index_table.get(k).unwrap().clone()).collect();
-          let absorbing_modifiers = vec![];
+          let absorbing_modifiers = variant.absorbing.iter().map(|k| mod_index_table.get(k).unwrap().clone()).collect();
           let output_modifiers = to_modifiers(&variant.result[0 .. variant.result.len()-1]);
           let action_key = variant.result.last().unwrap().clone();
           
