@@ -3,7 +3,7 @@
 
 use crate::keys::Layout;
 use crate::keys::KeyCode;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::io::Write;
 
 #[derive(Debug, Clone)]
@@ -189,6 +189,25 @@ fn build_umapper_layout(layout: &LayoutByHitKey) -> UMapperLayout {
       
       key_definitions.insert(*trigger, UMapperKeyDefinition::ActionKey {
         mappings: umapper_variants
+      });
+    }
+  }
+  
+  for entry in &mod_index_table {
+    if !key_definitions.contains_key(entry.0) {
+      key_definitions.insert(*entry.0, UMapperKeyDefinition::ModifierKey {
+        internal_modifiers: vec![*entry.1],
+        output_modifiers: match entry.0 {
+          KeyCode::LEFTSHIFT => vec![OutputMod::LeftShift],
+          KeyCode::RIGHTSHIFT => vec![OutputMod::RightShift],
+          KeyCode::LEFTALT => vec![OutputMod::LeftAlt],
+          KeyCode::RIGHTALT => vec![OutputMod::RightAlt],
+          KeyCode::LEFTCTRL => vec![OutputMod::LeftCtrl],
+          KeyCode::RIGHTCTRL => vec![OutputMod::RightCtrl],
+          KeyCode::LEFTMETA => vec![OutputMod::LeftMeta],
+          KeyCode::RIGHTMETA => vec![OutputMod::RightMeta],
+          _ => vec![]
+        }
       });
     }
   }
