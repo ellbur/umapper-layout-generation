@@ -96,7 +96,7 @@ fn build_modifier_outer_map(variants: &Vec<Variant>) -> BTreeMap<KeyCode, Modifi
       }
       
       let modifier_outer_variant = ModifierOuterVariant {
-        other_modifiers: other_modifiers,
+        other_modifiers,
         result: variant.result.clone()
       };
       
@@ -126,7 +126,7 @@ fn find_modifier_shapes(layout: &LayoutByHitKey) -> BTreeMap<KeyCode, Shape> {
   let mut working_modifier_shapes: BTreeMap<KeyCode, Shape> = BTreeMap::new();
   let mut working_all_modifiers: HashSet<KeyCode> = HashSet::new();
   
-  for (hit_key, variants) in &layout.mappings {
+  for (_, variants) in &layout.mappings {
     let modifier_outer_map: BTreeMap<KeyCode, ModifierOuter> = build_modifier_outer_map(variants);
     for (modifier, _) in &modifier_outer_map {
       working_all_modifiers.insert(*modifier);
@@ -136,7 +136,7 @@ fn find_modifier_shapes(layout: &LayoutByHitKey) -> BTreeMap<KeyCode, Shape> {
     for modifier in &working_all_modifiers {
       let shape: Option<Shape> = working_modifier_shapes.get(modifier).cloned();
       let outer: Option<ModifierOuter> = modifier_outer_map.get(modifier).cloned();
-      let shape_with_new_outer = ShapeWithNewOuter { shape: shape, new_outer: outer };
+      let shape_with_new_outer = ShapeWithNewOuter { shape, new_outer: outer };
       match shape_with_outer_map.get_mut(&shape_with_new_outer) {
         None => {shape_with_outer_map.insert(shape_with_new_outer, vec![*modifier]);},
         Some(existing) => existing.push(*modifier)
@@ -171,7 +171,7 @@ fn arrange_by_shape(layout: &LayoutByHitKey) -> LayoutByShape {
   let mut mappings: BTreeMap<KeyCode, Vec<VariantByShape>> = BTreeMap::new();
   
   for (k, vs) in &layout.mappings {
-    let mut out_variants = Vec::new();
+    let mut out_variants: Vec<VariantByShape> = Vec::new();
     for v in vs {
       let mut out_modifiers = Vec::new();
       for m in &v.modifiers {
@@ -181,10 +181,22 @@ fn arrange_by_shape(layout: &LayoutByHitKey) -> LayoutByShape {
         }
       }
       
-      out_variants.push(VariantByShape {
-        modifiers: out_modifiers,
-        result: v.result.clone()
-      });
+      out_modifiers.sort();
+      
+      let mut exists: bool = false;
+      for v2 in &out_variants {
+        if v2.modifiers == out_modifiers {
+          exists = true;
+          break;
+        }
+      }
+      
+      if !exists {
+        out_variants.push(VariantByShape {
+          modifiers: out_modifiers,
+          result: v.result.clone()
+        });
+      }
     }
     mappings.insert(*k, out_variants);
   }
@@ -351,6 +363,10 @@ fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
           });
         }
       }
+      
+      umapper_variants.sort_by_key(|m| {
+        -(m.input_modifiers.len() as i32)
+      });
       
       key_definitions.insert(*trigger, UMapperKeyDefinition::ActionKey {
         mappings: umapper_variants
