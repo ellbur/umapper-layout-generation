@@ -3,7 +3,7 @@
 
 use crate::keys::Layout;
 use crate::keys::KeyCode;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashSet};
 use std::io::Write;
 
 #[derive(Debug, Clone)]
@@ -15,7 +15,184 @@ struct Variant {
 
 #[derive(Debug, Clone)]
 struct LayoutByHitKey {
-  mappings: HashMap<KeyCode, Vec<Variant>>
+  mappings: BTreeMap<KeyCode, Vec<Variant>>
+}
+
+fn arrange_by_hit_key(layout: &Layout) -> LayoutByHitKey {
+  let mut working: BTreeMap<KeyCode, Vec<Variant>> = BTreeMap::new();
+  
+  for m in &layout.mappings {
+    let from = &m.from;
+    
+    let hit_key = from[from.len()-1].clone();
+    
+    let modifiers = from[0 .. from.len()-1].to_vec();
+    let result = m.to.clone();
+    
+    let variant = Variant {
+      modifiers,
+      result,
+      absorbing: m.absorbing.clone()
+    };
+    
+    match working.get_mut(&hit_key) {
+      None => {working.insert(hit_key, vec![variant]);},
+      Some(existing) => existing.push(variant)
+    };
+  }
+  
+  LayoutByHitKey {
+    mappings: working
+  }
+}
+
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Clone, Copy)]
+struct Shape(i32);
+
+#[derive(Debug, Clone, Copy)]
+struct KeyWithShape {
+  key: KeyCode,
+  shape: Shape
+}
+
+#[derive(Debug, Clone)]
+struct VariantByShape {
+  modifiers: Vec<Shape>,
+  result: Vec<KeyCode>
+}
+
+#[derive(Debug, Clone)]
+struct LayoutByShape {
+  mappings: BTreeMap<KeyCode, Vec<VariantByShape>>,
+  shape_modifiers: BTreeMap<Shape, Vec<KeyCode>>
+}
+
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Clone)]
+struct ModifierOuter {
+  variants: Vec<ModifierOuterVariant>
+}
+
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Clone)]
+struct ModifierOuterVariant {
+  other_modifiers: Vec<KeyCode>,
+  result: Vec<KeyCode>
+}
+
+fn build_modifier_outer_map(variants: &Vec<Variant>) -> BTreeMap<KeyCode, ModifierOuter> {
+  let mut working_outer_map: BTreeMap<KeyCode, ModifierOuter> = BTreeMap::new();
+  
+  for variant in variants {
+    let mut sorted_modifiers = variant.modifiers.clone();
+    sorted_modifiers.sort();
+    
+    for modifier_i in 0 .. sorted_modifiers.len() {
+      let modifier_key = sorted_modifiers[modifier_i];
+      
+      let mut other_modifiers: Vec<KeyCode> = Vec::new();
+      for modifier_j in 0 .. sorted_modifiers.len() {
+        if modifier_i != modifier_j {
+          other_modifiers.push(sorted_modifiers[modifier_j]);
+        }
+      }
+      
+      let modifier_outer_variant = ModifierOuterVariant {
+        other_modifiers: other_modifiers,
+        result: variant.result.clone()
+      };
+      
+      match working_outer_map.get_mut(&modifier_key) {
+        None => {working_outer_map.insert(modifier_key, ModifierOuter {
+          variants: vec![modifier_outer_variant]
+        });},
+        Some(existing) => existing.variants.push(modifier_outer_variant)
+      };
+    }
+  }
+  
+  for (_, modifier_outer) in &mut working_outer_map {
+    modifier_outer.variants.sort();
+  }
+  
+  working_outer_map
+}
+
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Clone)]
+struct ShapeWithNewOuter {
+  shape: Option<Shape>,
+  new_outer: Option<ModifierOuter>
+}
+
+fn find_modifier_shapes(layout: &LayoutByHitKey) -> BTreeMap<KeyCode, Shape> {
+  let mut working_modifier_shapes: BTreeMap<KeyCode, Shape> = BTreeMap::new();
+  let mut working_all_modifiers: HashSet<KeyCode> = HashSet::new();
+  
+  for (hit_key, variants) in &layout.mappings {
+    let modifier_outer_map: BTreeMap<KeyCode, ModifierOuter> = build_modifier_outer_map(variants);
+    for (modifier, _) in &modifier_outer_map {
+      working_all_modifiers.insert(*modifier);
+    }
+    
+    let mut shape_with_outer_map: BTreeMap<ShapeWithNewOuter, Vec<KeyCode>> = BTreeMap::new();
+    for modifier in &working_all_modifiers {
+      let shape: Option<Shape> = working_modifier_shapes.get(modifier).cloned();
+      let outer: Option<ModifierOuter> = modifier_outer_map.get(modifier).cloned();
+      let shape_with_new_outer = ShapeWithNewOuter { shape: shape, new_outer: outer };
+      match shape_with_outer_map.get_mut(&shape_with_new_outer) {
+        None => {shape_with_outer_map.insert(shape_with_new_outer, vec![*modifier]);},
+        Some(existing) => existing.push(*modifier)
+      }
+    }
+    
+    working_modifier_shapes.clear();
+    let mut shape_counter: i32 = 0;
+    for (_, modifiers) in &shape_with_outer_map {
+      let shape = Shape(shape_counter);
+      shape_counter += 1;
+      for modifier in modifiers {
+        working_modifier_shapes.insert(*modifier, shape);
+      }
+    }
+  }
+  
+  working_modifier_shapes
+}
+
+fn arrange_by_shape(layout: &LayoutByHitKey) -> LayoutByShape {
+  let modifier_shapes = find_modifier_shapes(layout);
+  
+  let mut shape_modifiers: BTreeMap<Shape, Vec<KeyCode>> = BTreeMap::new();
+  for (modifier, shape) in &modifier_shapes {
+    match shape_modifiers.get_mut(shape) {
+      None => {shape_modifiers.insert(*shape, vec![*modifier]);},
+      Some(existing) => existing.push(*modifier)
+    }
+  }
+  
+  let mut mappings: BTreeMap<KeyCode, Vec<VariantByShape>> = BTreeMap::new();
+  
+  for (k, vs) in &layout.mappings {
+    let mut out_variants = Vec::new();
+    for v in vs {
+      let mut out_modifiers = Vec::new();
+      for m in &v.modifiers {
+        match modifier_shapes.get(m) {
+          None => (),
+          Some(s) => out_modifiers.push(*s)
+        }
+      }
+      
+      out_variants.push(VariantByShape {
+        modifiers: out_modifiers,
+        result: v.result.clone()
+      });
+    }
+    mappings.insert(*k, out_variants);
+  }
+  
+  LayoutByShape {
+    mappings,
+    shape_modifiers
+  }
 }
 
 #[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Clone, Copy)]
@@ -51,35 +228,7 @@ enum UMapperKeyDefinition {
 }
 
 struct UMapperLayout {
-  key_definitions: HashMap<KeyCode, UMapperKeyDefinition>
-}
-
-fn arrange_by_hit_key(layout: &Layout) -> LayoutByHitKey {
-  let mut working: HashMap<KeyCode, Vec<Variant>> = HashMap::new();
-  
-  for m in &layout.mappings {
-    let from = &m.from;
-    
-    let hit_key = from[from.len()-1].clone();
-    
-    let modifiers = from[0 .. from.len()-1].to_vec();
-    let result = m.to.clone();
-    
-    let variant = Variant {
-      modifiers,
-      result,
-      absorbing: m.absorbing.clone()
-    };
-    
-    match working.get_mut(&hit_key) {
-      None => {working.insert(hit_key, vec![variant]);},
-      Some(existing) => existing.push(variant)
-    };
-  }
-  
-  LayoutByHitKey {
-    mappings: working
-  }
+  key_definitions: BTreeMap<KeyCode, UMapperKeyDefinition>
 }
 
 fn is_modifier(k: &KeyCode) -> bool {
@@ -115,40 +264,51 @@ fn to_modifiers(keys: &[KeyCode]) -> Vec<OutputMod> {
   keys.iter().flat_map(|k| to_modifier(k).clone()).collect()
 }
 
-fn build_umapper_layout(layout: &LayoutByHitKey) -> UMapperLayout {
-  let mut mod_index_table: HashMap<KeyCode, ModIndex> = HashMap::new();
+fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
+  let mut mod_shape_table = BTreeMap::new();
+  for s in &layout.shape_modifiers {
+    for k in s.1 {
+      mod_shape_table.insert(k, s.0);
+    }
+  }
+  
+  let mut mod_index_table: BTreeMap<Shape, ModIndex> = BTreeMap::new();
   let mut mod_index_counter: i32 = 0;
   
   for m in &layout.mappings {
     let variants = m.1;
     for v in variants {
       let mod_keys = &v.modifiers;
-      for mod_key in mod_keys {
-        if !mod_index_table.contains_key(&mod_key) {
-          mod_index_table.insert(mod_key.clone(), ModIndex(mod_index_counter));
+      for mod_shape in mod_keys {
+        if !mod_index_table.contains_key(&mod_shape) {
+          mod_index_table.insert(mod_shape.clone(), ModIndex(mod_index_counter));
           mod_index_counter += 1;
         }
       }
-      for mod_key in& v.absorbing {
-        if !mod_index_table.contains_key(&mod_key) {
-          mod_index_table.insert(mod_key.clone(), ModIndex(mod_index_counter));
-          mod_index_counter += 1;
-        }
-      }
+      //for mod_key in& v.absorbing {
+      //  if !mod_index_table.contains_key(&mod_key) {
+      //    mod_index_table.insert(mod_key.clone(), ModIndex(mod_index_counter));
+      //    mod_index_counter += 1;
+      //  }
+      //}
     }
   }
   
-  let mut key_definitions: HashMap<KeyCode, UMapperKeyDefinition> = HashMap::new();
+  let mut key_definitions: BTreeMap<KeyCode, UMapperKeyDefinition> = BTreeMap::new();
   
   for m in &layout.mappings {
     let trigger = m.0;
     let variants = m.1;
     
     if variants.len() == 1 && all_modifiers(&variants[0].result) {
-      let internal_modifiers = match mod_index_table.get(trigger) {
-        None => vec![],
-        Some(index) => vec![index.clone()]
-      };
+      let internal_modifiers =
+        match mod_shape_table.get(trigger) {
+          None => vec![],
+          Some(shape) => match mod_index_table.get(*shape) {
+            None => vec![],
+            Some(index) => vec![index.clone()]
+          }
+        };
       
       let output_modifiers = to_modifiers(&variants[0].result);
       
@@ -158,15 +318,19 @@ fn build_umapper_layout(layout: &LayoutByHitKey) -> UMapperLayout {
       });
     }
     else if variants.len() == 0 {
-      match mod_index_table.get(trigger) {
-        None => (),
-        Some(index) => {
-          key_definitions.insert(*trigger, UMapperKeyDefinition::ModifierKey {
-            internal_modifiers: vec![index.clone()],
-            output_modifiers: vec![]
-          });
-        }
-      }
+      let internal_modifiers =
+        match mod_shape_table.get(trigger) {
+          None => vec![],
+          Some(shape) => match mod_index_table.get(*shape) {
+            None => vec![],
+            Some(index) => vec![index.clone()]
+          }
+        };
+      
+      key_definitions.insert(*trigger, UMapperKeyDefinition::ModifierKey {
+        internal_modifiers,
+        output_modifiers: vec![]
+      });
     }
     else {
       let mut umapper_variants: Vec<UMapperMapping> = Vec::new();
@@ -174,7 +338,8 @@ fn build_umapper_layout(layout: &LayoutByHitKey) -> UMapperLayout {
       for variant in variants {
         if variant.result.len() > 0 {
           let input_modifiers = variant.modifiers.iter().map(|k| mod_index_table.get(k).unwrap().clone()).collect();
-          let absorbing_modifiers = variant.absorbing.iter().map(|k| mod_index_table.get(k).unwrap().clone()).collect();
+          //let absorbing_modifiers = variant.absorbing.iter().map(|k| mod_index_table.get(k).unwrap().clone()).collect();
+          let absorbing_modifiers = vec![];
           let output_modifiers = to_modifiers(&variant.result[0 .. variant.result.len()-1]);
           let action_key = variant.result.last().unwrap().clone();
           
@@ -194,21 +359,25 @@ fn build_umapper_layout(layout: &LayoutByHitKey) -> UMapperLayout {
   }
   
   for entry in &mod_index_table {
-    if !key_definitions.contains_key(entry.0) {
-      key_definitions.insert(*entry.0, UMapperKeyDefinition::ModifierKey {
-        internal_modifiers: vec![*entry.1],
-        output_modifiers: match entry.0 {
-          KeyCode::LEFTSHIFT => vec![OutputMod::LeftShift],
-          KeyCode::RIGHTSHIFT => vec![OutputMod::RightShift],
-          KeyCode::LEFTALT => vec![OutputMod::LeftAlt],
-          KeyCode::RIGHTALT => vec![OutputMod::RightAlt],
-          KeyCode::LEFTCTRL => vec![OutputMod::LeftCtrl],
-          KeyCode::RIGHTCTRL => vec![OutputMod::RightCtrl],
-          KeyCode::LEFTMETA => vec![OutputMod::LeftMeta],
-          KeyCode::RIGHTMETA => vec![OutputMod::RightMeta],
-          _ => vec![]
+    for kk in layout.shape_modifiers.get(entry.0) {
+      for k in kk {
+        if !key_definitions.contains_key(k) {
+          key_definitions.insert(*k, UMapperKeyDefinition::ModifierKey {
+            internal_modifiers: vec![*entry.1],
+            output_modifiers: match k {
+              KeyCode::LEFTSHIFT => vec![OutputMod::LeftShift],
+              KeyCode::RIGHTSHIFT => vec![OutputMod::RightShift],
+              KeyCode::LEFTALT => vec![OutputMod::LeftAlt],
+              KeyCode::RIGHTALT => vec![OutputMod::RightAlt],
+              KeyCode::LEFTCTRL => vec![OutputMod::LeftCtrl],
+              KeyCode::RIGHTCTRL => vec![OutputMod::RightCtrl],
+              KeyCode::LEFTMETA => vec![OutputMod::LeftMeta],
+              KeyCode::RIGHTMETA => vec![OutputMod::RightMeta],
+              _ => vec![]
+            }
+          });
         }
-      });
+      }
     }
   }
   
@@ -330,6 +499,6 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
 }
 
 pub fn format_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &Layout, sink: &mut dyn Write) -> std::io::Result<()> {
-  format_umapper_layout(key_names, &build_umapper_layout(&arrange_by_hit_key(layout)), sink)
+  format_umapper_layout(key_names, &build_umapper_layout(&arrange_by_shape(&arrange_by_hit_key(layout))), sink)
 }
 
