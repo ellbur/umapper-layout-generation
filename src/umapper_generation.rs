@@ -487,7 +487,7 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
           write_output_mod_mask(&m.output_modifiers, sink)?;
           sink.write(", .to_action = ".as_bytes())?;
           sink.write(key_names(&m.action_key).as_bytes())?;
-          sink.write(" }\n".as_bytes())?;
+          sink.write(" },\n".as_bytes())?;
         }
         sink.write("};\n".as_bytes())?;
         sink.write("\n".as_bytes())?;
@@ -529,6 +529,11 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
       _ => ()
     };
   }
+  sink.write("};\n\n".as_bytes())?;
+  
+  sink.write("static const struct layout our_layout = {\n".as_bytes())?;
+  sink.write("  .num_keys = (sizeof our_key_definitions)/(sizeof our_key_definitions[0]),\n".as_bytes())?;
+  sink.write("  .key_definitions = our_key_definitions\n".as_bytes())?;
   sink.write("};\n".as_bytes())?;
   
   Ok(())
