@@ -524,7 +524,7 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
         sink.write(mappings.len().to_string().as_bytes())?;
         sink.write(", .mappings = our_mappings_".as_bytes())?;
         sink.write(key_names(kd.0).as_bytes())?;
-        sink.write("} },\n".as_bytes())?;
+        sink.write(" } },\n".as_bytes())?;
       },
       _ => ()
     };
