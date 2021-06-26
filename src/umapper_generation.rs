@@ -472,12 +472,25 @@ fn write_output_mod_mask(mods: &Vec<OutputMod>, sink: &mut dyn Write) -> std::io
 }
 
 fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMapperLayout, sink: &mut dyn Write) -> std::io::Result<()> {
+  let mut start_end_table: BTreeMap<KeyCode, (usize, usize)> = BTreeMap::new();
+  
+  let mut mappings_counter: usize = 0;
+  
+  sink.write("const __flash struct mapping our_mappings[] = {\n".as_bytes())?;
   for kd in &layout.key_definitions {
     match &kd.1 {
       UMapperKeyDefinition::ActionKey { mappings } => {
-        sink.write("static const struct mapping our_mappings_".as_bytes())?;
+        let mappings_start = mappings_counter;
+        let mappings_end = mappings_counter + mappings.len();
+        start_end_table.insert(*kd.0, (mappings_start, mappings_end));
+        
+        sink.write("  // ".as_bytes())?;
         sink.write(key_names(kd.0).as_bytes())?;
-        sink.write("[] = {\n".as_bytes())?;
+        sink.write("  ".as_bytes())?;
+        sink.write(mappings_start.to_string().as_bytes())?;
+        sink.write("  ".as_bytes())?;
+        sink.write(mappings_end.to_string().as_bytes())?;
+        sink.write("\n".as_bytes())?;
         for m in mappings {
           sink.write("  { .from_modifiers = ".as_bytes())?;
           write_input_mod_mask(&m.input_modifiers, sink)?;
@@ -488,16 +501,18 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
           sink.write(", .to_action = ".as_bytes())?;
           sink.write(key_names(&m.action_key).as_bytes())?;
           sink.write(" },\n".as_bytes())?;
+          
+          mappings_counter += 1;
         }
-        sink.write("};\n".as_bytes())?;
-        sink.write("\n".as_bytes())?;
       },
       _ => ()
     };
   }
+  sink.write("};\n".as_bytes())?;
+  sink.write("\n".as_bytes())?;
   
   sink.write("\n".as_bytes())?;
-  sink.write("static const struct key_definition our_key_definitions[] = {\n".as_bytes())?;
+  sink.write("const __flash struct key_definition our_key_definitions[] = {\n".as_bytes())?;
   for kd in &layout.key_definitions {
     match &kd.1 {
       UMapperKeyDefinition::ModifierKey { internal_modifiers, output_modifiers } => {
@@ -516,14 +531,16 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
   sink.write("\n".as_bytes())?;
   for kd in &layout.key_definitions {
     match &kd.1 {
-      UMapperKeyDefinition::ActionKey { mappings } => {
+      UMapperKeyDefinition::ActionKey { mappings: _ } => {
+        let (mappings_start, mappings_end) = start_end_table.get(kd.0).unwrap();
+        
         sink.write("  [".as_bytes())?;
         sink.write(key_names(kd.0).as_bytes())?;
         sink.write("] = ".as_bytes())?;
-        sink.write("{ action_key_style, .action_key = { .num_mappings = ".as_bytes())?;
-        sink.write(mappings.len().to_string().as_bytes())?;
-        sink.write(", .mappings = our_mappings_".as_bytes())?;
-        sink.write(key_names(kd.0).as_bytes())?;
+        sink.write("{ action_key_style, .action_key = { .mappings_start = ".as_bytes())?;
+        sink.write(mappings_start.to_string().as_bytes())?;
+        sink.write(", .mappings_end = ".as_bytes())?;
+        sink.write(mappings_end.to_string().as_bytes())?;
         sink.write(" } },\n".as_bytes())?;
       },
       _ => ()
@@ -531,10 +548,7 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
   }
   sink.write("};\n\n".as_bytes())?;
   
-  sink.write("static const struct layout our_layout = {\n".as_bytes())?;
-  sink.write("  .num_keys = (sizeof our_key_definitions)/(sizeof our_key_definitions[0]),\n".as_bytes())?;
-  sink.write("  .key_definitions = our_key_definitions\n".as_bytes())?;
-  sink.write("};\n".as_bytes())?;
+  sink.write("const uint8_t our_num_keys = (sizeof our_key_definitions)/(sizeof our_key_definitions[0]);\n".as_bytes())?;
   
   Ok(())
 }
