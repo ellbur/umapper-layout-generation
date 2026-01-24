@@ -49,7 +49,7 @@ pub fn key_names(k: &KeyCode) -> String {
     EQUAL => "KC_EQUAL".to_string(),
     LEFTBRACE => "KC_LBRACKET".to_string(),
     RIGHTBRACE => "KC_RBRACKET".to_string(),
-    BACKSLASH => "KC_BSLASH".to_string(),
+    BACKSLASH => "KC_BSLS".to_string(),
     SEMICOLON => "KC_SCLN".to_string(),
     APOSTROPHE => "KC_QUOTE".to_string(),
     GRAVE => "KC_GRAVE".to_string(),
