@@ -384,10 +384,21 @@ fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
         }
       }
       
+      // If there's no unmodified variant, add a default mapping from key to itself
+      let has_unmodified = umapper_variants.iter().any(|m| m.input_modifiers.is_empty());
+      if !has_unmodified {
+        umapper_variants.push(UMapperMapping {
+          input_modifiers: vec![],
+          absorbing_modifiers: vec![],
+          output_modifiers: vec![],
+          action_key: *trigger
+        });
+      }
+
       umapper_variants.sort_by_key(|m| {
         -(m.input_modifiers.len() as i32)
       });
-      
+
       key_definitions.insert(*trigger, UMapperKeyDefinition::ActionKey {
         mappings: umapper_variants
       });
@@ -475,7 +486,9 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
   let mut start_end_table: BTreeMap<KeyCode, (usize, usize)> = BTreeMap::new();
   
   let mut mappings_counter: usize = 0;
-  
+
+  sink.write("#include \"layout-definitions.h\"\n\n".as_bytes())?;
+
   sink.write("const __flash struct mapping our_mappings[] = {\n".as_bytes())?;
   for kd in &layout.key_definitions {
     match &kd.1 {
@@ -555,5 +568,48 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
 
 pub fn format_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &Layout, sink: &mut dyn Write) -> std::io::Result<()> {
   format_umapper_layout(key_names, &build_umapper_layout(&arrange_by_shape(&arrange_by_hit_key(layout))), sink)
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+  use crate::keys::{Layout, Mapping, Repeat};
+
+  #[test]
+  fn test_shift_space_to_rightalt_n() {
+    // Create a layout with only Shift+Space -> RightAlt+N
+    let layout = Layout {
+      mappings: vec![
+        Mapping {
+          from: vec![KeyCode::LEFTSHIFT, KeyCode::SPACE],
+          to: vec![KeyCode::RIGHTALT, KeyCode::N],
+          repeat: Repeat::Normal,
+          absorbing: vec![]
+        }
+      ]
+    };
+
+    let umapper_layout = build_umapper_layout(&arrange_by_shape(&arrange_by_hit_key(&layout)));
+
+    // Space should be an ActionKey
+    let space_def = umapper_layout.key_definitions.get(&KeyCode::SPACE).unwrap();
+    match space_def {
+      UMapperKeyDefinition::ActionKey { mappings } => {
+        // Should have 2 mappings: Shift+Space and default Space
+        assert_eq!(mappings.len(), 2);
+
+        // First mapping (more specific): Shift+Space -> RightAlt+N
+        assert!(!mappings[0].input_modifiers.is_empty());
+        assert_eq!(mappings[0].action_key, KeyCode::N);
+        assert!(mappings[0].output_modifiers.iter().any(|m| matches!(m, OutputMod::RightAlt)));
+
+        // Second mapping (default): Space -> Space
+        assert!(mappings[1].input_modifiers.is_empty());
+        assert_eq!(mappings[1].action_key, KeyCode::SPACE);
+        assert!(mappings[1].output_modifiers.is_empty());
+      },
+      _ => panic!("Expected ActionKey for SPACE")
+    }
+  }
 }
 
