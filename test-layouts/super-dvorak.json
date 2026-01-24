@@ -1,0 +1,4650 @@
+{
+  "mappings": [
+    {
+      "from": [
+        "CAPSLOCK"
+      ],
+      "to": [],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB"
+      ],
+      "to": [],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "BACKSLASH"
+      ],
+      "to": [
+        "TAB"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "1"
+      ],
+      "to": [
+        "1"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "2"
+      ],
+      "to": [
+        "7"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "3"
+      ],
+      "to": [
+        "5"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "4"
+      ],
+      "to": [
+        "3"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "5"
+      ],
+      "to": [
+        "1"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "6"
+      ],
+      "to": [
+        "9"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "7"
+      ],
+      "to": [
+        "0"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "8"
+      ],
+      "to": [
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "9"
+      ],
+      "to": [
+        "4"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "0"
+      ],
+      "to": [
+        "6"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "MINUS"
+      ],
+      "to": [
+        "8"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "EQUAL"
+      ],
+      "to": [
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "Q"
+      ],
+      "to": [
+        "SEMICOLON"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "W"
+      ],
+      "to": [
+        "COMMA"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "E"
+      ],
+      "to": [
+        "DOT"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "R"
+      ],
+      "to": [
+        "P"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "T"
+      ],
+      "to": [
+        "Y"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "Y"
+      ],
+      "to": [
+        "F"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "U"
+      ],
+      "to": [
+        "G"
+      ],
+      "repeat": {
+        "Special": {
+          "keys": [
+            "F19"
+          ],
+          "delay_ms": 180,
+          "interval_ms": 30
+        }
+      },
+      "absorbing": []
+    },
+    {
+      "from": [
+        "I"
+      ],
+      "to": [
+        "C"
+      ],
+      "repeat": {
+        "Special": {
+          "keys": [
+            "F20"
+          ],
+          "delay_ms": 180,
+          "interval_ms": 30
+        }
+      },
+      "absorbing": []
+    },
+    {
+      "from": [
+        "O"
+      ],
+      "to": [
+        "R"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "P"
+      ],
+      "to": [
+        "L"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "LEFTBRACE"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTBRACE"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "A"
+      ],
+      "to": [
+        "A"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "S"
+      ],
+      "to": [
+        "O"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "D"
+      ],
+      "to": [
+        "E"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "F"
+      ],
+      "to": [
+        "U"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "G"
+      ],
+      "to": [
+        "I"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "H"
+      ],
+      "to": [
+        "D"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "J"
+      ],
+      "to": [
+        "H"
+      ],
+      "repeat": {
+        "Special": {
+          "keys": [
+            "F21"
+          ],
+          "delay_ms": 180,
+          "interval_ms": 30
+        }
+      },
+      "absorbing": []
+    },
+    {
+      "from": [
+        "K"
+      ],
+      "to": [
+        "T"
+      ],
+      "repeat": {
+        "Special": {
+          "keys": [
+            "LEFTCTRL",
+            "F20"
+          ],
+          "delay_ms": 180,
+          "interval_ms": 30
+        }
+      },
+      "absorbing": []
+    },
+    {
+      "from": [
+        "L"
+      ],
+      "to": [
+        "N"
+      ],
+      "repeat": {
+        "Special": {
+          "keys": [
+            "LEFTCTRL",
+            "F21"
+          ],
+          "delay_ms": 180,
+          "interval_ms": 30
+        }
+      },
+      "absorbing": []
+    },
+    {
+      "from": [
+        "SEMICOLON"
+      ],
+      "to": [
+        "S"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "APOSTROPHE"
+      ],
+      "to": [
+        "MINUS"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "Z"
+      ],
+      "to": [
+        "APOSTROPHE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "X"
+      ],
+      "to": [
+        "Q"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "C"
+      ],
+      "to": [
+        "J"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "V"
+      ],
+      "to": [
+        "K"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "B"
+      ],
+      "to": [
+        "X"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "N"
+      ],
+      "to": [
+        "B"
+      ],
+      "repeat": {
+        "Special": {
+          "keys": [
+            "F24"
+          ],
+          "delay_ms": 180,
+          "interval_ms": 30
+        }
+      },
+      "absorbing": []
+    },
+    {
+      "from": [
+        "M"
+      ],
+      "to": [
+        "M"
+      ],
+      "repeat": {
+        "Special": {
+          "keys": [
+            "LEFTCTRL",
+            "F19"
+          ],
+          "delay_ms": 180,
+          "interval_ms": 30
+        }
+      },
+      "absorbing": []
+    },
+    {
+      "from": [
+        "COMMA"
+      ],
+      "to": [
+        "W"
+      ],
+      "repeat": {
+        "Special": {
+          "keys": [
+            "LEFTCTRL",
+            "F24"
+          ],
+          "delay_ms": 180,
+          "interval_ms": 30
+        }
+      },
+      "absorbing": []
+    },
+    {
+      "from": [
+        "DOT"
+      ],
+      "to": [
+        "V"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "SLASH"
+      ],
+      "to": [
+        "Z"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "Q"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "SEMICOLON"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "W"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "COMMA"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "E"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "DOT"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "R"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "P"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "T"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "Y"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "Y"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "F"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "U"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "G"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "I"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "C"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "O"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "R"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "P"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "L"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "LEFTBRACE"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "SLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTBRACE"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "6"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "Q"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "SEMICOLON"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "W"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "COMMA"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "E"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "DOT"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "R"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "P"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "T"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "Y"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "Y"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "F"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "U"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "G"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "I"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "C"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "O"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "R"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "P"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "L"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "LEFTBRACE"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "SLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTBRACE"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "6"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "A"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "A"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "S"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "O"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "D"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "E"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "F"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "U"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "G"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "I"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "H"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "D"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "J"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "H"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "K"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "T"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "L"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "SEMICOLON"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "S"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "APOSTROPHE"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "A"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "A"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "S"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "O"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "D"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "E"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "F"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "U"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "G"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "I"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "H"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "D"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "J"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "H"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "K"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "T"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "L"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "SEMICOLON"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "S"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "APOSTROPHE"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "Z"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "APOSTROPHE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "X"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "Q"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "C"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "J"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "V"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "K"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "B"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "X"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "N"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "B"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "M"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "M"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "COMMA"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "W"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "DOT"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "V"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "SLASH"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "Z"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "Z"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "APOSTROPHE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "X"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "Q"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "C"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "J"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "V"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "K"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "B"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "X"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "N"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "B"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "M"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "M"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "COMMA"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "W"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "DOT"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "V"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "SLASH"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "Z"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "W"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "LEFTBRACE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "E"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "RIGHTBRACE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "R"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "5"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "Y"
+      ],
+      "to": [
+        "BACKSLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "U"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "8"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "I"
+      ],
+      "to": [
+        "RIGHTBRACE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "O"
+      ],
+      "to": [
+        "LEFTBRACE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "P"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "BACKSLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "LEFTBRACE"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "W"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "LEFTBRACE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "E"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "RIGHTBRACE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "R"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "5"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "Y"
+      ],
+      "to": [
+        "BACKSLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "U"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "8"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "I"
+      ],
+      "to": [
+        "RIGHTBRACE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "O"
+      ],
+      "to": [
+        "LEFTBRACE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "P"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "BACKSLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "LEFTBRACE"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "F"
+      ],
+      "to": [
+        "EQUAL"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "H"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "7"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "J"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "0"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "K"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "9"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "L"
+      ],
+      "to": [
+        "SLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "SEMICOLON"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "MINUS"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "APOSTROPHE"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "4"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "F"
+      ],
+      "to": [
+        "EQUAL"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "H"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "7"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "J"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "0"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "K"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "9"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "L"
+      ],
+      "to": [
+        "SLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "SEMICOLON"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "MINUS"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "APOSTROPHE"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "4"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "N"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "1"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "M"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "EQUAL"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "COMMA"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "3"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "N"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "1"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "M"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "EQUAL"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "COMMA"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "3"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "Q"
+      ],
+      "to": [
+        "RIGHTALT",
+        "SEMICOLON"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "W"
+      ],
+      "to": [
+        "RIGHTALT",
+        "COMMA"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "E"
+      ],
+      "to": [
+        "RIGHTALT",
+        "DOT"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "R"
+      ],
+      "to": [
+        "RIGHTALT",
+        "P"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "T"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Y"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "Y"
+      ],
+      "to": [
+        "RIGHTALT",
+        "F"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "U"
+      ],
+      "to": [
+        "RIGHTALT",
+        "G"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "I"
+      ],
+      "to": [
+        "RIGHTALT",
+        "C"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "O"
+      ],
+      "to": [
+        "RIGHTALT",
+        "R"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "P"
+      ],
+      "to": [
+        "RIGHTALT",
+        "L"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "LEFTBRACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "LEFTSHIFT",
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "RIGHTBRACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "LEFTSHIFT",
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "Q"
+      ],
+      "to": [
+        "RIGHTALT",
+        "SEMICOLON"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "W"
+      ],
+      "to": [
+        "RIGHTALT",
+        "COMMA"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "E"
+      ],
+      "to": [
+        "RIGHTALT",
+        "DOT"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "R"
+      ],
+      "to": [
+        "RIGHTALT",
+        "P"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "T"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Y"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "Y"
+      ],
+      "to": [
+        "RIGHTALT",
+        "F"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "U"
+      ],
+      "to": [
+        "RIGHTALT",
+        "G"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "I"
+      ],
+      "to": [
+        "RIGHTALT",
+        "C"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "O"
+      ],
+      "to": [
+        "RIGHTALT",
+        "R"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "P"
+      ],
+      "to": [
+        "RIGHTALT",
+        "L"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "LEFTBRACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "RIGHTSHIFT",
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "RIGHTBRACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "RIGHTSHIFT",
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "Q"
+      ],
+      "to": [
+        "RIGHTALT",
+        "SEMICOLON"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "W"
+      ],
+      "to": [
+        "RIGHTALT",
+        "COMMA"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "E"
+      ],
+      "to": [
+        "RIGHTALT",
+        "DOT"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "R"
+      ],
+      "to": [
+        "RIGHTALT",
+        "P"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "T"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Y"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "Y"
+      ],
+      "to": [
+        "RIGHTALT",
+        "F"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "U"
+      ],
+      "to": [
+        "RIGHTALT",
+        "G"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "I"
+      ],
+      "to": [
+        "RIGHTALT",
+        "C"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "O"
+      ],
+      "to": [
+        "RIGHTALT",
+        "R"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "P"
+      ],
+      "to": [
+        "RIGHTALT",
+        "L"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "LEFTBRACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "LEFTSHIFT",
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "RIGHTBRACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "LEFTSHIFT",
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "Q"
+      ],
+      "to": [
+        "RIGHTALT",
+        "SEMICOLON"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "W"
+      ],
+      "to": [
+        "RIGHTALT",
+        "COMMA"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "E"
+      ],
+      "to": [
+        "RIGHTALT",
+        "DOT"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "R"
+      ],
+      "to": [
+        "RIGHTALT",
+        "P"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "T"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Y"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "Y"
+      ],
+      "to": [
+        "RIGHTALT",
+        "F"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "U"
+      ],
+      "to": [
+        "RIGHTALT",
+        "G"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "I"
+      ],
+      "to": [
+        "RIGHTALT",
+        "C"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "O"
+      ],
+      "to": [
+        "RIGHTALT",
+        "R"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "P"
+      ],
+      "to": [
+        "RIGHTALT",
+        "L"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "LEFTBRACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "RIGHTSHIFT",
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "RIGHTBRACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "RIGHTSHIFT",
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "A"
+      ],
+      "to": [
+        "RIGHTALT",
+        "A"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "S"
+      ],
+      "to": [
+        "RIGHTALT",
+        "O"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "D"
+      ],
+      "to": [
+        "RIGHTALT",
+        "E"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "F"
+      ],
+      "to": [
+        "RIGHTALT",
+        "U"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "G"
+      ],
+      "to": [
+        "RIGHTALT",
+        "I"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "H"
+      ],
+      "to": [
+        "RIGHTALT",
+        "D"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "J"
+      ],
+      "to": [
+        "RIGHTALT",
+        "H"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "K"
+      ],
+      "to": [
+        "RIGHTALT",
+        "T"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "L"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "SEMICOLON"
+      ],
+      "to": [
+        "RIGHTALT",
+        "S"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "APOSTROPHE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "MINUS"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "A"
+      ],
+      "to": [
+        "RIGHTALT",
+        "A"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "S"
+      ],
+      "to": [
+        "RIGHTALT",
+        "O"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "D"
+      ],
+      "to": [
+        "RIGHTALT",
+        "E"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "F"
+      ],
+      "to": [
+        "RIGHTALT",
+        "U"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "G"
+      ],
+      "to": [
+        "RIGHTALT",
+        "I"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "H"
+      ],
+      "to": [
+        "RIGHTALT",
+        "D"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "J"
+      ],
+      "to": [
+        "RIGHTALT",
+        "H"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "K"
+      ],
+      "to": [
+        "RIGHTALT",
+        "T"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "L"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "SEMICOLON"
+      ],
+      "to": [
+        "RIGHTALT",
+        "S"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "APOSTROPHE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "MINUS"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "A"
+      ],
+      "to": [
+        "RIGHTALT",
+        "A"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "S"
+      ],
+      "to": [
+        "RIGHTALT",
+        "O"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "D"
+      ],
+      "to": [
+        "RIGHTALT",
+        "E"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "F"
+      ],
+      "to": [
+        "RIGHTALT",
+        "U"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "G"
+      ],
+      "to": [
+        "RIGHTALT",
+        "I"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "H"
+      ],
+      "to": [
+        "RIGHTALT",
+        "D"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "J"
+      ],
+      "to": [
+        "RIGHTALT",
+        "H"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "K"
+      ],
+      "to": [
+        "RIGHTALT",
+        "T"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "L"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "SEMICOLON"
+      ],
+      "to": [
+        "RIGHTALT",
+        "S"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "APOSTROPHE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "MINUS"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "A"
+      ],
+      "to": [
+        "RIGHTALT",
+        "A"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "S"
+      ],
+      "to": [
+        "RIGHTALT",
+        "O"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "D"
+      ],
+      "to": [
+        "RIGHTALT",
+        "E"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "F"
+      ],
+      "to": [
+        "RIGHTALT",
+        "U"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "G"
+      ],
+      "to": [
+        "RIGHTALT",
+        "I"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "H"
+      ],
+      "to": [
+        "RIGHTALT",
+        "D"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "J"
+      ],
+      "to": [
+        "RIGHTALT",
+        "H"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "K"
+      ],
+      "to": [
+        "RIGHTALT",
+        "T"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "L"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "SEMICOLON"
+      ],
+      "to": [
+        "RIGHTALT",
+        "S"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "APOSTROPHE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "MINUS"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "Z"
+      ],
+      "to": [
+        "RIGHTALT",
+        "APOSTROPHE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "X"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Q"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "C"
+      ],
+      "to": [
+        "RIGHTALT",
+        "J"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "V"
+      ],
+      "to": [
+        "RIGHTALT",
+        "K"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "B"
+      ],
+      "to": [
+        "RIGHTALT",
+        "X"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "N"
+      ],
+      "to": [
+        "RIGHTALT",
+        "B"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "M"
+      ],
+      "to": [
+        "RIGHTALT",
+        "M"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "COMMA"
+      ],
+      "to": [
+        "RIGHTALT",
+        "W"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "DOT"
+      ],
+      "to": [
+        "RIGHTALT",
+        "V"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "SLASH"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Z"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "Z"
+      ],
+      "to": [
+        "RIGHTALT",
+        "APOSTROPHE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "X"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Q"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "C"
+      ],
+      "to": [
+        "RIGHTALT",
+        "J"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "V"
+      ],
+      "to": [
+        "RIGHTALT",
+        "K"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "B"
+      ],
+      "to": [
+        "RIGHTALT",
+        "X"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "N"
+      ],
+      "to": [
+        "RIGHTALT",
+        "B"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "M"
+      ],
+      "to": [
+        "RIGHTALT",
+        "M"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "COMMA"
+      ],
+      "to": [
+        "RIGHTALT",
+        "W"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "DOT"
+      ],
+      "to": [
+        "RIGHTALT",
+        "V"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "SLASH"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Z"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "Z"
+      ],
+      "to": [
+        "RIGHTALT",
+        "APOSTROPHE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "X"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Q"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "C"
+      ],
+      "to": [
+        "RIGHTALT",
+        "J"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "V"
+      ],
+      "to": [
+        "RIGHTALT",
+        "K"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "B"
+      ],
+      "to": [
+        "RIGHTALT",
+        "X"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "N"
+      ],
+      "to": [
+        "RIGHTALT",
+        "B"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "M"
+      ],
+      "to": [
+        "RIGHTALT",
+        "M"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "COMMA"
+      ],
+      "to": [
+        "RIGHTALT",
+        "W"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "DOT"
+      ],
+      "to": [
+        "RIGHTALT",
+        "V"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "SLASH"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Z"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "Z"
+      ],
+      "to": [
+        "RIGHTALT",
+        "APOSTROPHE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "X"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Q"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "C"
+      ],
+      "to": [
+        "RIGHTALT",
+        "J"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "V"
+      ],
+      "to": [
+        "RIGHTALT",
+        "K"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "B"
+      ],
+      "to": [
+        "RIGHTALT",
+        "X"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "N"
+      ],
+      "to": [
+        "RIGHTALT",
+        "B"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "M"
+      ],
+      "to": [
+        "RIGHTALT",
+        "M"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "COMMA"
+      ],
+      "to": [
+        "RIGHTALT",
+        "W"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "DOT"
+      ],
+      "to": [
+        "RIGHTALT",
+        "V"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "SLASH"
+      ],
+      "to": [
+        "RIGHTALT",
+        "Z"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "SPACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "SPACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "SPACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "SPACE"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "Q"
+      ],
+      "to": [
+        "ESC"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "CAPSLOCK"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "Q"
+      ],
+      "to": [
+        "ESC"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTALT"
+      ]
+    },
+    {
+      "from": [
+        "TAB",
+        "J"
+      ],
+      "to": [
+        "LEFT"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB",
+        "I"
+      ],
+      "to": [
+        "UP"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB",
+        "K"
+      ],
+      "to": [
+        "DOWN"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB",
+        "L"
+      ],
+      "to": [
+        "RIGHT"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB",
+        "H"
+      ],
+      "to": [
+        "HOME"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB",
+        "SEMICOLON"
+      ],
+      "to": [
+        "END"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB",
+        "U"
+      ],
+      "to": [
+        "PAGEUP"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB",
+        "M"
+      ],
+      "to": [
+        "PAGEDOWN"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB",
+        "N"
+      ],
+      "to": [
+        "LEFTCTRL",
+        "LEFT"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "TAB",
+        "COMMA"
+      ],
+      "to": [
+        "LEFTCTRL",
+        "RIGHT"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE"
+      ],
+      "to": [
+        "LEFTMETA"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "1"
+      ],
+      "to": [
+        "LEFTMETA",
+        "1"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "2"
+      ],
+      "to": [
+        "LEFTMETA",
+        "7"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "3"
+      ],
+      "to": [
+        "LEFTMETA",
+        "5"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "4"
+      ],
+      "to": [
+        "LEFTMETA",
+        "3"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "5"
+      ],
+      "to": [
+        "LEFTMETA",
+        "1"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "6"
+      ],
+      "to": [
+        "LEFTMETA",
+        "9"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "7"
+      ],
+      "to": [
+        "LEFTMETA",
+        "0"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "8"
+      ],
+      "to": [
+        "LEFTMETA",
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "9"
+      ],
+      "to": [
+        "LEFTMETA",
+        "4"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "0"
+      ],
+      "to": [
+        "LEFTMETA",
+        "6"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "MINUS"
+      ],
+      "to": [
+        "LEFTMETA",
+        "8"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "EQUAL"
+      ],
+      "to": [
+        "LEFTMETA",
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "Q"
+      ],
+      "to": [
+        "LEFTMETA",
+        "SEMICOLON"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "W"
+      ],
+      "to": [
+        "LEFTMETA",
+        "COMMA"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "E"
+      ],
+      "to": [
+        "LEFTMETA",
+        "DOT"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "R"
+      ],
+      "to": [
+        "LEFTMETA",
+        "P"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "T"
+      ],
+      "to": [
+        "LEFTMETA",
+        "Y"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "Y"
+      ],
+      "to": [
+        "LEFTMETA",
+        "F"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "U"
+      ],
+      "to": [
+        "LEFTMETA",
+        "G"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "I"
+      ],
+      "to": [
+        "LEFTMETA",
+        "C"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "O"
+      ],
+      "to": [
+        "LEFTMETA",
+        "R"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "P"
+      ],
+      "to": [
+        "LEFTMETA",
+        "L"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "LEFTBRACE"
+      ],
+      "to": [
+        "LEFTMETA",
+        "LEFTSHIFT",
+        "GRAVE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "RIGHTBRACE"
+      ],
+      "to": [
+        "LEFTMETA",
+        "LEFTSHIFT",
+        "2"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "A"
+      ],
+      "to": [
+        "LEFTMETA",
+        "A"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "S"
+      ],
+      "to": [
+        "LEFTMETA",
+        "O"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "D"
+      ],
+      "to": [
+        "LEFTMETA",
+        "E"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "F"
+      ],
+      "to": [
+        "LEFTMETA",
+        "U"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "G"
+      ],
+      "to": [
+        "LEFTMETA",
+        "I"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "H"
+      ],
+      "to": [
+        "LEFTMETA",
+        "D"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "J"
+      ],
+      "to": [
+        "LEFTMETA",
+        "H"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "K"
+      ],
+      "to": [
+        "LEFTMETA",
+        "T"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "L"
+      ],
+      "to": [
+        "LEFTMETA",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "SEMICOLON"
+      ],
+      "to": [
+        "LEFTMETA",
+        "S"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "APOSTROPHE"
+      ],
+      "to": [
+        "LEFTMETA",
+        "MINUS"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "Z"
+      ],
+      "to": [
+        "LEFTMETA",
+        "APOSTROPHE"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "X"
+      ],
+      "to": [
+        "LEFTMETA",
+        "Q"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "C"
+      ],
+      "to": [
+        "LEFTMETA",
+        "J"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "V"
+      ],
+      "to": [
+        "LEFTMETA",
+        "K"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "B"
+      ],
+      "to": [
+        "LEFTMETA",
+        "X"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "N"
+      ],
+      "to": [
+        "LEFTMETA",
+        "B"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "M"
+      ],
+      "to": [
+        "LEFTMETA",
+        "M"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "COMMA"
+      ],
+      "to": [
+        "LEFTMETA",
+        "W"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "DOT"
+      ],
+      "to": [
+        "LEFTMETA",
+        "V"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "SLASH"
+      ],
+      "to": [
+        "LEFTMETA",
+        "Z"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    }
+  ]
+}
