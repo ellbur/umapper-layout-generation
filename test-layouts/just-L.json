@@ -1,0 +1,156 @@
+{
+  "mappings": [
+    {
+      "from": [
+        "L"
+      ],
+      "to": [
+        "N"
+      ],
+      "repeat": {
+        "Special": {
+          "keys": [
+            "LEFTCTRL",
+            "F21"
+          ],
+          "delay_ms": 180,
+          "interval_ms": 30
+        }
+      },
+      "absorbing": []
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "L"
+      ],
+      "to": [
+        "LEFTSHIFT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "L"
+      ],
+      "to": [
+        "RIGHTSHIFT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "CAPSLOCK",
+        "L"
+      ],
+      "to": [
+        "SLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "RIGHTALT",
+        "L"
+      ],
+      "to": [
+        "SLASH"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "CAPSLOCK",
+        "L"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "CAPSLOCK",
+        "L"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "LEFTSHIFT",
+        "RIGHTALT",
+        "L"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "LEFTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "RIGHTSHIFT",
+        "RIGHTALT",
+        "L"
+      ],
+      "to": [
+        "RIGHTALT",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": [
+        "RIGHTSHIFT"
+      ]
+    },
+    {
+      "from": [
+        "TAB",
+        "L"
+      ],
+      "to": [
+        "RIGHT"
+      ],
+      "repeat": "Normal",
+      "absorbing": []
+    },
+    {
+      "from": [
+        "GRAVE",
+        "L"
+      ],
+      "to": [
+        "LEFTMETA",
+        "N"
+      ],
+      "repeat": "Disabled",
+      "absorbing": []
+    }
+  ]
+}
