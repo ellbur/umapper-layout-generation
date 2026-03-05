@@ -3,6 +3,7 @@
 
 use crate::keys::Layout;
 use crate::keys::KeyCode;
+use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashSet};
 use std::io::Write;
 
@@ -10,7 +11,8 @@ use std::io::Write;
 struct Variant {
   modifiers: Vec<KeyCode>,
   result: Vec<KeyCode>,
-  absorbing: Vec<KeyCode>
+  absorbing: Vec<KeyCode>,
+  orig_pos: usize
 }
 
 #[derive(Debug, Clone)]
@@ -21,7 +23,7 @@ struct LayoutByHitKey {
 fn arrange_by_hit_key(layout: &Layout) -> LayoutByHitKey {
   let mut working: BTreeMap<KeyCode, Vec<Variant>> = BTreeMap::new();
   
-  for m in &layout.mappings {
+  for (pos, m) in layout.mappings.iter().enumerate() {
     let from = &m.from;
     
     let hit_key = from[from.len()-1].clone();
@@ -32,7 +34,8 @@ fn arrange_by_hit_key(layout: &Layout) -> LayoutByHitKey {
     let variant = Variant {
       modifiers,
       result,
-      absorbing: m.absorbing.clone()
+      absorbing: m.absorbing.clone(),
+      orig_pos: pos
     };
     
     match working.get_mut(&hit_key) {
@@ -59,7 +62,8 @@ struct KeyWithShape {
 struct VariantByShape {
   modifiers: Vec<Shape>,
   absorbing: Vec<Shape>,
-  result: Vec<KeyCode>
+  result: Vec<KeyCode>,
+  orig_position: usize
 }
 
 #[derive(Debug, Clone)]
@@ -173,7 +177,7 @@ fn arrange_by_shape(layout: &LayoutByHitKey) -> LayoutByShape {
   
   let mut mappings: BTreeMap<KeyCode, Vec<VariantByShape>> = BTreeMap::new();
   
-  for (k, vs) in &layout.mappings {
+  for (k, vs) in layout.mappings.iter() {
     let mut out_variants: Vec<VariantByShape> = Vec::new();
     for v in vs {
       let mut out_modifiers = Vec::new();
@@ -215,7 +219,8 @@ fn arrange_by_shape(layout: &LayoutByHitKey) -> LayoutByShape {
         out_variants.push(VariantByShape {
           modifiers: out_modifiers,
           absorbing: out_absorbing,
-          result: v.result.clone()
+          result: v.result.clone(),
+          orig_position: v.orig_pos
         });
       }
     }
@@ -243,13 +248,16 @@ enum OutputMod {
   RightMeta
 }
 
+#[derive(Debug)]
 struct UMapperMapping {
   input_modifiers: Vec<ModIndex>,
   absorbing_modifiers: Vec<ModIndex>,
   output_modifiers: Vec<OutputMod>,
-  action_key: KeyCode
+  action_key: KeyCode,
+  orig_pos: usize
 }
 
+#[derive(Debug)]
 enum UMapperKeyDefinition {
   ActionKey {
     mappings: Vec<UMapperMapping>
@@ -295,6 +303,60 @@ fn to_modifier(k: &KeyCode) -> Option<OutputMod> {
 
 fn to_modifiers(keys: &[KeyCode]) -> Vec<OutputMod> {
   keys.iter().flat_map(|k| to_modifier(k).clone()).collect()
+}
+
+fn stable_partial_sort<T, F>(data: &mut Vec<T>, partial_cmp: F)
+where
+  F: Fn(&T, &T) -> Option<std::cmp::Ordering>,
+{
+  use std::cmp::Ordering;
+
+  let mut indices: Vec<usize> = (0..data.len()).collect();
+
+  indices.sort_by(|&i, &j| {
+    match partial_cmp(&data[i], &data[j]) {
+      Some(Ordering::Equal) | None => i.cmp(&j),
+      Some(ord) => ord,
+    }
+  });
+
+  // Permute data in-place according to sorted indices
+  let result: Vec<T> = indices.into_iter().map(|i| {
+    // Safety: we replace each slot with a placeholder — use unsafe or a workaround
+    unsafe { std::ptr::read(&data[i]) }
+  }).collect();
+
+  // Prevent double-drop: overwrite original without dropping
+  unsafe {
+    data.set_len(0);
+  }
+  *data = result;
+}
+
+fn all_in(m1: &Vec<ModIndex>, m2: &Vec<ModIndex>) -> bool {
+  for m in m1 {
+    if !m2.contains(m) {
+      return false;
+    }
+  }
+  return true;
+}
+
+fn set_partial_comp(m1: &Vec<ModIndex>, m2: &Vec<ModIndex>) -> Option<std::cmp::Ordering> {
+  if all_in(m1, m2) {
+    if all_in(m2, m1) {
+      Some(Ordering::Equal)
+    }
+    else {
+      Some(Ordering::Less)
+    }
+  }
+  else if all_in(m2, m1) {
+    Some(Ordering::Greater)
+  }
+  else {
+    None
+  }
 }
 
 fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
@@ -379,7 +441,8 @@ fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
             input_modifiers,
             absorbing_modifiers,
             output_modifiers,
-            action_key
+            action_key,
+            orig_pos: variant.orig_position
           });
         }
       }
@@ -391,12 +454,14 @@ fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
           input_modifiers: vec![],
           absorbing_modifiers: vec![],
           output_modifiers: vec![],
-          action_key: *trigger
+          action_key: *trigger,
+          orig_pos: 1000*1000*1000
         });
       }
 
-      umapper_variants.sort_by_key(|m| {
-        -(m.input_modifiers.len() as i32)
+      umapper_variants.sort_by_key(|v| -(v.orig_pos as i32));
+      stable_partial_sort(&mut umapper_variants, |v1, v2| {
+        set_partial_comp(&v1.input_modifiers, &v2.input_modifiers).map(|o| o.reverse())
       });
 
       key_definitions.insert(*trigger, UMapperKeyDefinition::ActionKey {
