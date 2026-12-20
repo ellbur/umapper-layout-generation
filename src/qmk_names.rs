@@ -2,7 +2,8 @@
 use crate::key_codes::KeyCode;
 use KeyCode::*;
 
-pub fn key_names(k: &KeyCode) -> String {
+pub fn key_names(k: &KeyCode) -> Option<String> {
+  Some(
   match k {
     A => "KC_A".to_string(),
     B => "KC_B".to_string(),
@@ -42,7 +43,7 @@ pub fn key_names(k: &KeyCode) -> String {
     K0 => "KC_0".to_string(),
     ENTER => "KC_ENTER".to_string(),
     ESC => "KC_ESCAPE".to_string(),
-    BACKSPACE => "KC_BSPACE".to_string(),
+    BACKSPACE => "KC_BSPC".to_string(),
     TAB => "KC_TAB".to_string(),
     SPACE => "KC_SPACE".to_string(),
     MINUS => "KC_MINUS".to_string(),
@@ -69,8 +70,8 @@ pub fn key_names(k: &KeyCode) -> String {
     F10 => "KC_F10".to_string(),
     F11 => "KC_F11".to_string(),
     F12 => "KC_F12".to_string(),
-    PRINT => "KC_PSCREEN".to_string(),
-    SCROLLLOCK => "KC_SCROLLLOCK".to_string(),
+    SYSRQ => "KC_PSCR".to_string(),
+    SCROLLLOCK => "KC_SCRL".to_string(),
     PAUSE => "KC_PAUSE".to_string(),
     INSERT => "KC_INSERT".to_string(),
     HOME => "KC_HOME".to_string(),
@@ -82,7 +83,7 @@ pub fn key_names(k: &KeyCode) -> String {
     LEFT => "KC_LEFT".to_string(),
     DOWN => "KC_DOWN".to_string(),
     UP => "KC_UP".to_string(),
-    NUMLOCK => "KC_NUMLOCK".to_string(),
+    NUMLOCK => "KC_NUM".to_string(),
     KPSLASH => "KC_KP_SLASH".to_string(),
     KPASTERISK => "KC_KP_ASTERISK".to_string(),
     KPMINUS => "KC_KP_MINUS".to_string(),
@@ -99,8 +100,8 @@ pub fn key_names(k: &KeyCode) -> String {
     KP9 => "KC_KP_9".to_string(),
     KP0 => "KC_KP_0".to_string(),
     KPDOT => "KC_KP_DOT".to_string(),
-    APPSELECT => "KC_APPLICATION".to_string(),
-    POWER => "KC_POWER".to_string(),
+    COMPOSE => "KC_APP".to_string(),
+    POWER => "KC_KB_POWER".to_string(),
     KPEQUAL => "KC_KP_EQUAL".to_string(),
     F13 => "KC_F13".to_string(),
     F14 => "KC_F14".to_string(),
@@ -116,6 +117,7 @@ pub fn key_names(k: &KeyCode) -> String {
     F24 => "KC_F24".to_string(),
     HELP => "KC_HELP".to_string(),
     MENU => "KC_MENU".to_string(),
+    K102ND => "KC_NUBS".to_string(),
     SELECT => "KC_SELECt".to_string(),
     STOP => "KC_STOP".to_string(),
     AGAIN => "KC_AGAIN".to_string(),
@@ -125,18 +127,18 @@ pub fn key_names(k: &KeyCode) -> String {
     PASTE => "KC_PASTE".to_string(),
     FIND => "KC_FIND".to_string(),
     MUTE => "KC_MUTE".to_string(),
-    VOLUMEUP => "KC_VOLUMEUP".to_string(),
-    VOLUMEDOWN => "KC_VOLUMEDOWN".to_string(),
+    VOLUMEUP => "KC_VOLU".to_string(),
+    VOLUMEDOWN => "KC_VOLD".to_string(),
     LEFTSHIFT => "KC_LSFT".to_string(),
     RIGHTSHIFT => "KC_RSFT".to_string(),
-    LEFTCTRL => "KC_LCTRL".to_string(),
-    RIGHTCTRL => "KC_RCTRL".to_string(),
+    LEFTCTRL => "KC_LCTL".to_string(),
+    RIGHTCTRL => "KC_RCTL".to_string(),
     LEFTALT => "KC_LALT".to_string(),
     RIGHTALT => "KC_RALT".to_string(),
     LEFTMETA => "KC_LGUI".to_string(),
     RIGHTMETA => "KC_RGUI".to_string(),
-    _ => format!("(missing {:?})", k)
-  }
+    _ => return None
+  })
 }
 
 // vim: shiftwidth=2

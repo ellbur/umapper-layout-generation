@@ -1,11 +1,13 @@
+// Copied from totalmapper (src/key_codes.rs at ece43ea). Keep it in step with
+// totalmapper rather than changing it here, so the two read layouts alike.
+
 
 // vim: shiftwidth=2
 
 use serde::{Deserialize, Serialize};
-use enum_utils::FromStr;
 use num_derive::FromPrimitive;
 
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Clone, Copy, FromStr, Serialize, Deserialize, FromPrimitive)]
+#[derive(Debug, strum::Display, strum::EnumString, PartialEq, Eq, PartialOrd, Ord, Hash, Clone, Copy, FromPrimitive, Serialize, Deserialize)]
 #[allow(non_camel_case_types)]
 #[repr(i32)]
 pub enum KeyCode {

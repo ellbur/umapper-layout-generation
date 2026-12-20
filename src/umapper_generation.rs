@@ -1,7 +1,7 @@
 
 // vim: shiftwidth=2
 
-use crate::keys::Layout;
+use crate::keys::{Layout, Repeat};
 use crate::keys::KeyCode;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashSet};
@@ -12,7 +12,22 @@ struct Variant {
   modifiers: Vec<KeyCode>,
   result: Vec<KeyCode>,
   absorbing: Vec<KeyCode>,
+  absorbing_except_next: Vec<KeyCode>,
+  requires_fresh: Vec<KeyCode>,
+  no_repeat: bool,
   orig_pos: usize
+}
+
+// "Disabled" releases the output at once so the host does not auto-repeat
+// it. umapper does not send repeats of its own (timed events from the
+// keyboard are not reliable), so a "Special" repeat is treated the same:
+// the first press is sent, as totalmapper does, and the repeats are dropped.
+fn is_no_repeat(repeat: &Repeat) -> bool {
+  match repeat {
+    Repeat::Normal => false,
+    Repeat::Disabled => true,
+    Repeat::Special { .. } => true
+  }
 }
 
 #[derive(Debug, Clone)]
@@ -35,6 +50,9 @@ fn arrange_by_hit_key(layout: &Layout) -> LayoutByHitKey {
       modifiers,
       result,
       absorbing: m.absorbing.clone(),
+      absorbing_except_next: m.absorbing_except_next.clone(),
+      requires_fresh: m.requires_fresh.clone(),
+      no_repeat: is_no_repeat(&m.repeat),
       orig_pos: pos
     };
     
@@ -62,6 +80,9 @@ struct KeyWithShape {
 struct VariantByShape {
   modifiers: Vec<Shape>,
   absorbing: Vec<Shape>,
+  absorbing_except_next: Vec<KeyCode>,
+  requires_fresh: Vec<Shape>,
+  no_repeat: bool,
   result: Vec<KeyCode>,
   orig_position: usize
 }
@@ -81,6 +102,9 @@ struct ModifierOuter {
 struct ModifierOuterVariant {
   other_modifiers: Vec<KeyCode>,
   self_absorbed: bool,
+  self_requires_fresh: bool,
+  absorbing_except_next: Vec<KeyCode>,
+  no_repeat: bool,
   result: Vec<KeyCode>
 }
 
@@ -104,6 +128,9 @@ fn build_modifier_outer_map(variants: &Vec<Variant>) -> BTreeMap<KeyCode, Modifi
       let modifier_outer_variant = ModifierOuterVariant {
         other_modifiers,
         self_absorbed: variant.absorbing.contains(&modifier_key),
+        self_requires_fresh: variant.requires_fresh.contains(&modifier_key),
+        absorbing_except_next: variant.absorbing_except_next.clone(),
+        no_repeat: variant.no_repeat,
         result: variant.result.clone()
       };
       
@@ -164,6 +191,21 @@ fn find_modifier_shapes(layout: &LayoutByHitKey) -> BTreeMap<KeyCode, Shape> {
   working_modifier_shapes
 }
 
+fn to_shapes(modifier_shapes: &BTreeMap<KeyCode, Shape>, keys: &Vec<KeyCode>) -> Vec<Shape> {
+  let mut res: Vec<Shape> = Vec::new();
+  for k in keys {
+    match modifier_shapes.get(k) {
+      None => (),
+      Some(s) => {
+        if !res.contains(s) {
+          res.push(*s);
+        }
+      }
+    }
+  }
+  res
+}
+
 fn arrange_by_shape(layout: &LayoutByHitKey) -> LayoutByShape {
   let modifier_shapes = find_modifier_shapes(layout);
   
@@ -202,23 +244,16 @@ fn arrange_by_shape(layout: &LayoutByHitKey) -> LayoutByShape {
         }
       }
       
-      let mut out_absorbing: Vec<Shape> = Vec::new();
-      
-      for a in &v.absorbing {
-        match modifier_shapes.get(a) {
-          None => (),
-          Some(s) => {
-            if !out_absorbing.contains(s) {
-              out_absorbing.push(*s);
-            }
-          }
-        }
-      }
+      let out_absorbing = to_shapes(&modifier_shapes, &v.absorbing);
+      let out_requires_fresh = to_shapes(&modifier_shapes, &v.requires_fresh);
       
       if !exists {
         out_variants.push(VariantByShape {
           modifiers: out_modifiers,
           absorbing: out_absorbing,
+          absorbing_except_next: v.absorbing_except_next.clone(),
+          requires_fresh: out_requires_fresh,
+          no_repeat: v.no_repeat,
           result: v.result.clone(),
           orig_position: v.orig_pos
         });
@@ -252,6 +287,9 @@ enum OutputMod {
 struct UMapperMapping {
   input_modifiers: Vec<ModIndex>,
   absorbing_modifiers: Vec<ModIndex>,
+  requires_fresh_modifiers: Vec<ModIndex>,
+  except_next: Vec<KeyCode>,
+  no_repeat: bool,
   output_modifiers: Vec<OutputMod>,
   action_key: KeyCode,
   orig_pos: usize
@@ -380,7 +418,7 @@ fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
           mod_index_counter += 1;
         }
       }
-      for mod_key in& v.absorbing {
+      for mod_key in v.absorbing.iter().chain(v.requires_fresh.iter()) {
         if !mod_index_table.contains_key(&mod_key) {
           mod_index_table.insert(mod_key.clone(), ModIndex(mod_index_counter));
           mod_index_counter += 1;
@@ -434,12 +472,16 @@ fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
         if variant.result.len() > 0 {
           let input_modifiers = variant.modifiers.iter().map(|k| mod_index_table.get(k).unwrap().clone()).collect();
           let absorbing_modifiers = variant.absorbing.iter().map(|k| mod_index_table.get(k).unwrap().clone()).collect();
+          let requires_fresh_modifiers = variant.requires_fresh.iter().map(|k| mod_index_table.get(k).unwrap().clone()).collect();
           let output_modifiers = to_modifiers(&variant.result[0 .. variant.result.len()-1]);
           let action_key = variant.result.last().unwrap().clone();
           
           umapper_variants.push(UMapperMapping {
             input_modifiers,
             absorbing_modifiers,
+            requires_fresh_modifiers,
+            except_next: variant.absorbing_except_next.clone(),
+            no_repeat: variant.no_repeat,
             output_modifiers,
             action_key,
             orig_pos: variant.orig_position
@@ -453,6 +495,9 @@ fn build_umapper_layout(layout: &LayoutByShape) -> UMapperLayout {
         umapper_variants.push(UMapperMapping {
           input_modifiers: vec![],
           absorbing_modifiers: vec![],
+          requires_fresh_modifiers: vec![],
+          except_next: vec![],
+          no_repeat: false,
           output_modifiers: vec![],
           action_key: *trigger,
           orig_pos: 1000*1000*1000
@@ -551,6 +596,9 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
   let mut start_end_table: BTreeMap<KeyCode, (usize, usize)> = BTreeMap::new();
   
   let mut mappings_counter: usize = 0;
+  
+  // Keys listed by absorbing except_next, which mappings refer to by range
+  let mut except_next_keys: Vec<KeyCode> = Vec::new();
 
   sink.write("#include \"layout-definitions.h\"\n\n".as_bytes())?;
 
@@ -574,10 +622,27 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
           write_input_mod_mask(&m.input_modifiers, sink)?;
           sink.write(", .from_absorbing_modifiers = ".as_bytes())?;
           write_input_mod_mask(&m.absorbing_modifiers, sink)?;
+          if !m.requires_fresh_modifiers.is_empty() {
+            sink.write(", .requires_fresh_modifiers = ".as_bytes())?;
+            write_input_mod_mask(&m.requires_fresh_modifiers, sink)?;
+          }
           sink.write(", .to_modifiers = ".as_bytes())?;
           write_output_mod_mask(&m.output_modifiers, sink)?;
           sink.write(", .to_action = ".as_bytes())?;
           sink.write(key_names(&m.action_key).as_bytes())?;
+          if m.no_repeat {
+            sink.write(", .flags = MAPPING_NO_REPEAT".as_bytes())?;
+          }
+          if !m.except_next.is_empty() && !m.absorbing_modifiers.is_empty() {
+            let start = match except_next_keys.windows(m.except_next.len()).position(|w| w == &m.except_next[..]) {
+              Some(start) => start,
+              None => {
+                except_next_keys.extend(&m.except_next);
+                except_next_keys.len() - m.except_next.len()
+              }
+            };
+            sink.write(format!(", .except_next_start = {}, .except_next_count = {}", start, m.except_next.len()).as_bytes())?;
+          }
           sink.write(" },\n".as_bytes())?;
           
           mappings_counter += 1;
@@ -588,6 +653,18 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
   }
   sink.write("};\n".as_bytes())?;
   sink.write("\n".as_bytes())?;
+  
+  sink.write("const __flash key_code our_except_next_keys[] = {\n".as_bytes())?;
+  if except_next_keys.is_empty() {
+    // C does not allow an empty array
+    sink.write("  KC_NO\n".as_bytes())?;
+  }
+  for k in &except_next_keys {
+    sink.write("  ".as_bytes())?;
+    sink.write(key_names(k).as_bytes())?;
+    sink.write(",\n".as_bytes())?;
+  }
+  sink.write("};\n".as_bytes())?;
   
   sink.write("\n".as_bytes())?;
   sink.write("const __flash struct key_definition our_key_definitions[] = {\n".as_bytes())?;
@@ -631,8 +708,49 @@ fn format_umapper_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &UMappe
   Ok(())
 }
 
-pub fn format_layout(key_names: &dyn Fn(&KeyCode) -> String, layout: &Layout, sink: &mut dyn Write) -> std::io::Result<()> {
-  format_umapper_layout(key_names, &build_umapper_layout(&arrange_by_shape(&arrange_by_hit_key(layout))), sink)
+fn check_umapper_layout(key_names: &dyn Fn(&KeyCode) -> Option<String>, layout: &UMapperLayout) -> Result<(), String> {
+  let mut missing: Vec<KeyCode> = Vec::new();
+  let mut note_key = |k: &KeyCode| {
+    if key_names(k).is_none() && !missing.contains(k) {
+      missing.push(*k);
+    }
+  };
+  let mut max_mod_index: i32 = -1;
+  for (k, kd) in &layout.key_definitions {
+    note_key(k);
+    match kd {
+      UMapperKeyDefinition::ActionKey { mappings } => {
+        for m in mappings {
+          note_key(&m.action_key);
+          for e in &m.except_next {
+            note_key(e);
+          }
+          for i in m.input_modifiers.iter().chain(m.absorbing_modifiers.iter()).chain(m.requires_fresh_modifiers.iter()) {
+            max_mod_index = max_mod_index.max(i.0);
+          }
+        }
+      },
+      UMapperKeyDefinition::ModifierKey { internal_modifiers, .. } => {
+        for i in internal_modifiers {
+          max_mod_index = max_mod_index.max(i.0);
+        }
+      }
+    }
+  }
+  if !missing.is_empty() {
+    return Err(format!("No QMK keycode for {:?}", missing));
+  }
+  if max_mod_index >= 8 {
+    return Err(format!("The layout needs {} internal modifiers, but umapper supports at most 8", max_mod_index + 1));
+  }
+  Ok(())
+}
+
+pub fn format_layout(key_names: &dyn Fn(&KeyCode) -> Option<String>, layout: &Layout, sink: &mut dyn Write) -> Result<(), String> {
+  let umapper_layout = build_umapper_layout(&arrange_by_shape(&arrange_by_hit_key(layout)));
+  check_umapper_layout(key_names, &umapper_layout)?;
+  let key_names = |k: &KeyCode| key_names(k).unwrap();
+  format_umapper_layout(&key_names, &umapper_layout, sink).map_err(|e| format!("Error writing: {}", e))
 }
 
 #[cfg(test)]
@@ -648,8 +766,7 @@ mod tests {
         Mapping {
           from: vec![KeyCode::LEFTSHIFT, KeyCode::SPACE],
           to: vec![KeyCode::RIGHTALT, KeyCode::N],
-          repeat: Repeat::Normal,
-          absorbing: vec![]
+          ..Default::default()
         }
       ]
     };
@@ -675,6 +792,46 @@ mod tests {
       },
       _ => panic!("Expected ActionKey for SPACE")
     }
+  }
+
+  fn generate(layout_json: &str) -> String {
+    let fancy = crate::layout_parsing_formatting::parse_layout_from_json(&serde_json::from_str(layout_json).unwrap()).unwrap();
+    let layout = crate::fancy_layout_interpreting::convert(&fancy).unwrap();
+    let mut out: Vec<u8> = Vec::new();
+    format_layout(&crate::qmk_names::key_names, &layout, &mut out).unwrap();
+    String::from_utf8(out).unwrap()
+  }
+
+  #[test]
+  fn test_latest_schema_features() {
+    let c = generate(r#"{
+      "mappings": [
+        { "from": "LEFTSHIFT", "to": "@shift" },
+        { "from": "RIGHTSHIFT", "to": "@shift" },
+        { "from": "TAB", "to": "@movement" },
+        { "from": ["@shift", "W"], "to": ["@shift", "COMMA"], "absorbing": {"modifiers": "@shift", "except_next": "E"}, "repeat": "Disabled" },
+        { "from": ["@movement", "SPACE"], "to": "ENTER", "requires_fresh": "@movement" },
+        { "from": "J", "to": "H", "repeat": {"Special": {"keys": "F21", "delay_ms": 180, "interval_ms": 30}} }
+      ]
+    }"#);
+    assert!(c.contains(".to_action = KC_COMMA, .flags = MAPPING_NO_REPEAT, .except_next_start = 0, .except_next_count = 1 }"), "{}", c);
+    assert!(c.contains("const __flash key_code our_except_next_keys[] = {\n  KC_E,\n};"), "{}", c);
+    assert!(c.contains(".requires_fresh_modifiers = MOD"), "{}", c);
+    assert!(c.contains(".to_action = KC_H, .flags = MAPPING_NO_REPEAT }"), "{}", c);
+  }
+
+  #[test]
+  fn test_missing_qmk_name() {
+    let fancy = crate::layout_parsing_formatting::parse_layout_from_json(&serde_json::from_str(r#"{ "mappings": [ { "from": "A", "to": "BRIGHTNESSUP" } ] }"#).unwrap()).unwrap();
+    let layout = crate::fancy_layout_interpreting::convert(&fancy).unwrap();
+    let mut out: Vec<u8> = Vec::new();
+    assert!(format_layout(&crate::qmk_names::key_names, &layout, &mut out).is_err());
+  }
+
+  #[test]
+  fn test_super_dvorak_generates() {
+    let c = generate(include_str!("../test-layouts/super-dvorak.json"));
+    assert!(!c.contains("???"));
   }
 }
 
